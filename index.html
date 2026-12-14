@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ardhmëria Academy | Menaxhimi</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="app.js"></script>
+</body>
+</html>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">A</div>
+      <div><strong>ARDHMËRIA</strong><small>FOOTBALL ACADEMY</small></div>
+    </div>
+    <div class="nav-label">MENAXHIMI</div>
+    <nav>
+      <button class="nav-link active" data-page="dashboard"><span>▦</span> Dashboard</button>
+      <button class="nav-link" data-page="players"><span>♙</span> Lojtarët</button>
+      <button class="nav-link" data-page="memberships"><span>◷</span> Anëtarësimet</button>
+      <button class="nav-link" data-page="attendance"><span>✓</span> Prezenca</button>
+      <button class="nav-link" data-page="communication"><span>✉</span> Komunikimi</button>
+      <button class="nav-link" data-page="reports"><span>▤</span> Raportet</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="academy-badge">AA</div>
+      <div><strong>Ardhmëria Academy</strong><small>Sistemi i akademisë · 1.0</small></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="mobile-brand"><span class="brand-mark">A</span><strong>ARDHMËRIA</strong></div>
+      <div class="breadcrumb">ARDHMËRIA ACADEMY <span>/</span> <b id="crumb">DASHBOARD</b></div>
+      <div class="top-actions"><span class="online-dot"></span><span class="top-role">Administratori</span><div class="avatar">AA</div></div>
+    </header>
+
+    <section class="page active" id="page-dashboard">
+      <div class="page-heading">
+        <div><p class="eyebrow">PËRMBLEDHJE</p><h1>Dashboard</h1><p class="subheading">Mirë se vini në sistemin e menaxhimit të akademisë.</p></div>
+        <button class="primary-btn" onclick="showPage('players')">＋ Shto lojtar</button>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card"><div class="stat-icon green">♙</div><span>Gjithsej lojtarë</span><strong id="statPlayers">0</strong><small> në akademi</small></article>
+        <article class="stat-card"><div class="stat-icon gold">€</div><span>Pagesa të papaguara</span><strong id="statUnpaid">0</strong><small> anëtarësime</small></article>
+        <article class="stat-card"><div class="stat-icon blue">✓</div><span>Prezenca sot</span><strong id="statAttendance">0%</strong><small> nga lojtarët aktivë</small></article>
+        <article class="stat-card"><div class="stat-icon red">✉</div><span>Ankesa në pritje</span><strong id="statComplaints">0</strong><small> komunikime</small></article>
+      </div>
+      <div class="dashboard-grid">
+        <section class="panel">
+          <div class="panel-title"><div><h2>Lojtarët e fundit</h2><p>Regjistrimet në akademi</p></div><button class="text-btn" onclick="showPage('players')">Shiko të gjithë →</button></div>
+          <div class="table-wrap"><table><thead><tr><th>LOJTARI</th><th>KATEGORIA</th><th>PRINDI</th><th>STATUSI</th></tr></thead><tbody id="recentPlayers"></tbody></table></div>
+        </section>
+        <section class="panel">
+          <div class="panel-title"><div><h2>Vëmendje</h2><p>Çështje që kërkojnë kontroll</p></div></div>
+          <div id="attentionList" class="attention-list"></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="page" id="page-players">
+      <div class="page-heading"><div><p class="eyebrow">REGJISTRI</p><h1>Lojtarët</h1><p class="subheading">Menaxhoni lojtarët dhe kontaktet e prindërve.</p></div><button class="primary-btn" onclick="openPlayerModal()">＋ Shto lojtar</button></div>
+      <section class="panel">
+        <div class="toolbar"><input id="playerSearch" class="search" placeholder="Kërko lojtarin..." oninput="renderPlayers()"><select id="categoryFilter" onchange="renderPlayers()"><option value="">Të gjitha kategoritë</option><option>U7</option><option>U9</option><option>U11</option><option>U13</option><option>U15</option><option>U17</option></select></div>
+        <div class="table-wrap"><table><thead><tr><th>LOJTARI</th><th>KATEGORIA</th><th>PRINDI</th><th>TELEFONI</th><th>ANËTARËSIMI</th><th>PAGESA</th><th>VEPRIMET</th></tr></thead><tbody id="playersTable"></tbody></table></div>
+        <div id="playersEmpty" class="empty-state" hidden>Nuk ka lojtarë të regjistruar. Shtoni lojtarin e parë.</div>
+      </section>
+    </section>
+
+    <section class="page" id="page-memberships">
+      <div class="page-heading"><div><p class="eyebrow">FINANCAT</p><h1>Anëtarësimet</h1><p class="subheading">Kontrolloni afatet dhe pagesat mujore.</p></div></div>
+      <section class="panel"><div class="table-wrap"><table><thead><tr><th>LOJTARI</th><th>KATEGORIA</th><th>DATA E FILLIMIT</th><th>DATA E SKADIMIT</th><th>VLERË</th><th>STATUSI</th><th>VEPRIMI</th></tr></thead><tbody id="membershipTable"></tbody></table></div><div id="membershipEmpty" class="empty-state" hidden>Nuk ka anëtarësime për t'u shfaqur.</div></section>
+    </section>
+
+    <section class="page" id="page-attendance">
+      <div class="page-heading"><div><p class="eyebrow">STËRVITJET</p><h1>Prezenca</h1><p class="subheading">Regjistroni pjesëmarrjen e lojtarëve në stërvitje.</p></div></div>
+      <section class="panel">
+        <div class="toolbar"><label class="inline-label">Data <input type="date" id="attendanceDate"></label><select id="attendanceCategory" onchange="renderAttendance()"><option value="">Të gjitha kategoritë</option><option>U7</option><option>U9</option><option>U11</option><option>U13</option><option>U15</option><option>U17</option></select><button class="primary-btn small" onclick="saveAttendance()">Ruaj prezencën</button></div>
+        <div class="table-wrap"><table><thead><tr><th>LOJTARI</th><th>KATEGORIA</th><th>PRANIA</th></tr></thead><tbody id="attendanceTable"></tbody></table></div>
+        <div id="attendanceEmpty" class="empty-state" hidden>Nuk ka lojtarë në këtë kategori.</div>
+      </section>
+    </section>
+
+    <section class="page" id="page-communication">
+      <div class="page-heading"><div><p class="eyebrow">TRAJNERI ↔ PRINDI</p><h1>Qendra e komunikimit</h1><p class="subheading">Ankesa, njoftime dhe përgjigje përmes SMS.</p></div><span class="sms-pill">● KANALI: SMS</span></div>
+      <div class="communication-grid">
+        <section class="panel">
+          <div class="panel-title"><div><h2>Dërgo komunikim</h2><p>Trajneri ose drejtori mund t'i shkruajë prindit.</p></div></div>
+          <form id="messageForm">
+            <label>Roli i dërguesit</label><select id="senderRole"><option>Trajneri</option><option>Drejtori</option><option>Prindi</option></select>
+            <label>Lojtari</label><select id="messagePlayer" required><option value="">Zgjidh lojtarin</option></select>
+            <label>Numri i telefonit të pranuesit</label><input id="messagePhone" type="tel" placeholder="+383..." required>
+            <label>Lloji i komunikimit</label><select id="messageCategory"><option>Ankesë</option><option>Disiplinë</option><option>Mungesë në stërvitje</option><option>Vonesë</option><option>Performancë</option><option>Njoftim</option><option>Kërkesë nga prindi</option></select>
+            <label>Mesazhi</label><textarea id="messageBody" rows="5" maxlength="1200" placeholder="Shkruani mesazhin..." required></textarea>
+            <div class="form-bottom"><small>Mesazhi dërgohet në numrin e regjistruar.</small><button class="primary-btn" type="submit" id="sendMessageBtn">Dërgo SMS ↗</button></div>
+            <p id="messageFeedback" class="feedback" role="status"></p>
+          </form>
+        </section>
+        <section class="panel">
+          <div class="panel-title"><div><h2>Historiku i komunikimeve</h2><p>Mesazhet hyrëse dhe dalëse.</p></div><button class="text-btn" onclick="loadMessages()">↻ Rifresko</button></div>
+          <div class="message-filters"><select id="statusFilter" onchange="renderMessages()"><option value="">Të gjitha statuset</option><option>Në pritje</option><option>Në shqyrtim</option><option>E zgjidhur</option></select></div>
+          <div id="messageHistory" class="message-history"><div class="empty-state">Duke ngarkuar...</div></div>
+          <div class="notice-box"><strong>SMS hyrëse:</strong> Prindi i përgjigjet SMS-it në të njëjtin numër të akademisë. Përgjigjja shfaqet këtu dhe mund t'i përcillet trajnerit.</div>
+        </section>
+      </div>
+    </section>
+
+    <section class="page" id="page-reports">
+      <div class="page-heading"><div><p class="eyebrow">ANALIZA</p><h1>Raportet</h1><p class="subheading">Përmbledhje e të dhënave të akademisë.</p></div><button class="primary-btn" onclick="exportPlayers()">↓ Eksporto CSV</button></div>
+      <div class="stats-grid">
+        <article class="stat-card"><span>Lojtarë aktivë</span><strong id="reportPlayers">0</strong></article>
+        <article class="stat-card"><span>Pagesa të kryera</span><strong id="reportPaid">0</strong></article>
+        <article class="stat-card"><span>Pagesa të papaguara</span><strong id="reportUnpaid">0</strong></article>
+        <article class="stat-card"><span>Mesazhe gjithsej</span><strong id="reportMessages">0</strong></article>
+      </div>
+      <section class="panel"><div class="panel-title"><div><h2>Numri i lojtarëve sipas kategorisë</h2><p>Shpërndarja e regjistrimeve</p></div></div><div id="categoryReport" class="category-report"></div></section>
+    </section>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="playerModal">
+  <div class="modal">
+    <div class="modal-heading"><div><p class="eyebrow">REGJISTRIMI</p><h2 id="modalTitle">Shto lojtar të ri</h2></div><button class="close-btn" onclick="closePlayerModal()">×</button></div>
+    <form id="playerForm">
+      <input type="hidden" id="editId">
+      <div class="form-grid">
+        <div class="full"><label>Emri dhe mbiemri i lojtarit</label><input id="playerName" required placeholder="Emri i lojtarit"></div>
+        <div><label>Kategoria</label><select id="playerCategory"><option>U7</option><option>U9</option><option>U11</option><option>U13</option><option>U15</option><option>U17</option></select></div>
+        <div><label>Data e lindjes</label><input id="birthDate" type="date"></div>
+        <div><label>Emri i prindit</label><input id="parentName" required placeholder="Emri i prindit"></div>
+        <div><label>Telefoni i prindit</label><input id="parentPhone" type="tel" required placeholder="+383..."></div>
+        <div><label>Fillimi i anëtarësimit</label><input id="membershipStart" type="date" required></div>
+        <div><label>Pagesa mujore (€)</label><input id="fee" type="number" min="0" step="0.01" value="20"></div>
+        <div><label>Statusi i pagesës</label><select id="paid"><option value="unpaid">Pa paguar</option><option value="paid">Paguar</option></select></div>
+      </div>
+      <div class="modal-actions"><button type="button" class="secondary-btn" onclick="closePlayerModal()">Anulo</button><button class="primary-btn" type="submit">Ruaj lojtarin</button></div>
+    </form>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
